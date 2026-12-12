@@ -1,245 +1,300 @@
-# Codex CLI Release Compatibility Report — `develate/codex-cli-php`
+# Codex CLI release compatibility report — `develate/codex-cli-php`
 
-## Verdict: No update needed
+## Verdict — No update needed
 
-No new required PHP compatibility fix is identified in the **current repository
-implementation** for consumed stable interfaces through **0.170.0**. Four new
-stable releases, **0.168.0, 0.169.0, 0.169.1 and 0.170.0**, have been reviewed
-since the saved 0.167.2 checkpoint. Existing exec arguments, JSONL and consumed
-app-server requests remain valid. The main behavior change is explicit project
-trust for exec configuration/MCP loading; new message display, content-token,
-account and history fields are retained raw or belong to optional APIs.
-A newer CLI alone does not require a PHP package change.
+**No further required fix identified in the assessed working tree through
+0.177.3.** The December 12 review found that exec forks could lose read-only
+restrictions and that Codex had removed the experimental per-session voice
+override. Both findings have now been addressed locally. **The unchanged
+v1.9.1 tag still needs these fixes.** The new implementation has no release tag.
 
-The prior item, raw-payload, interruption, fork, steering, usage, permission and
-child-thread fixes remain present. All 102 assessment inputs are byte-identical
-to the previous report, and all existing tests pass. Consumer quota admission,
-failed-turn usage aggregation and richer presentation remain watch items.
-The latest local PHP tag **v1.8.0** predates the current fixes; this verdict does
-not certify that artifact or remote publication. **No supported CLI minimum or
-range is established; reviewing a release does not establish support for it.**
+### What changed since the previous report
 
-## Assessment metadata
+The November 19 checkpoint covered 42 releases through 0.170.0. All their note
+hashes, timestamps and public stable status matched the December 12 review.
+Ten further releases brought coverage to 52. The local launcher works again.
+That review initially found **Update required**. The subsequent implementation
+and isolated validation resolved both required actions without advancing the
+upstream checkpoint. They also exposed a difference between the requested and
+restored sandbox on automatic resume, now covered by the same fix.
+Consumer quota admission and incomplete usage remain open.
 
-- Date of last substantive assessment: **2026-11-19** (Europe/Vienna).
-- Package repository: `code-cli/codex-cli-php`, HEAD
-  **`408bfb61b4b5fd74d8e061a963b62af9d8561c25`**, unchanged from the saved report.
-  Before this run **only `.research/CODEX-RELEASE-REPORT.md` was modified**;
-  its existing November 12 contents were used as the checkpoint and preserved
-  where still relevant. Implementation, documentation, tests and dependencies
-  were clean. Only this report was edited during this assessment.
-- Relevant package changes since the previous assessment: **none**. SHA-256
-  assessment-input fingerprint **`ef996e790361fce3ac230c4957b3fd9dce2500f52de86f9fc966aaadaf39d48f`**
-  is unchanged. Computed over 102 files: all `src/**/*.php`, `tests/**/*.php`,
-  `README.md`, `CHANGELOG.md`, `composer.json`, `composer.lock` and
-  `phpunit.xml.dist`; sorted relative POSIX paths, hashing
-  `path UTF-8 + NUL + file bytes + NUL` per file. The report is excluded.
-- Current source, README, changelog, version probes, inline/fake-executable
-  fixtures and local tag/history evidence were inspected. Relevant history
-  remains initial SDK `1ab829f`, reset credits `93c8483`, interactive approvals
-  `f492150`, elicitation `6fddfcc`, initial research `e7a0e3d`, realtime
-  `2925d5c`, permissions `28a0a29`, lifecycle/usage `4f307c7`, environment/
-  collaboration `8bea1a3` and current fixes in `408bfb6`.
-  No applicable `AGENTS.md` was found in the package, its ancestors or nested
-  source/test/research directories. `code-client/AGENTS.md` was read for the
-  retained read-only consumer reassessment.
-- Fresh validation: `php vendor/bin/phpunit --do-not-cache-result --no-coverage`
-  passed: **144 tests, 717 assertions**, PHP 8.5.3 / PHPUnit 11.5.56.
-  Read-only PHP payload probes confirm original raw preservation for moderated
-  agent messages with version-1 show/hide/block display instructions,
-  `contentTokenCount`, `inferenceHookDenied` failures, unknown notifications
-  and explicit quota `ordinaryUsageAllowed=false`. No test files were changed.
-- Installed npm manifest and existing ARM64 native executable report CLI
-  **0.170.0**. Native `exec`, `exec resume`, `exec fork` and `app-server` help
-  retain consumed arguments, including `--stdio`. **The PATH launcher fails**
-  with `Missing optional dependency @openai/codex-darwin-x64`; the native ARM64
-  binary works and emits a nonfatal PATH-alias sandbox warning. This supersedes
-  the prior working-launcher observation. No installation, upgrade or repair
-  was performed. Default-binary calls can fail until the environment is repaired
-  or an existing working executable is explicitly selected.
-- Retained consumer finding reassessed in `code-client` at unchanged HEAD
-  **`c85c99cb7cb92d8314ebe94d4daf8ed59a4c1965`**, in
-  `app/Agent/QuotaService.php`, `app/Agent/Providers/CodexAdapter.php` and
-  `app/Agent/CodexEventNormalizer.php`. Relevant files are unchanged; sparse
-  merging remains present and ordinary-usage admission still uses percentages.
-  The path-package alias remains **1.7.0**. Client tests were not rerun.
-- Tests use inline fixtures and temporary fake executables. No authenticated
-  turn/account call, project-trust mutation, credit redemption, live media,
-  commit, push or publication was performed. Passing tests and help probes do
-  not establish integration support for any CLI range.
+## Assessment and versions
 
-## Version distinctions and compatibility baseline
-
-| Meaning | Evidence and conclusion |
+| Evidence | Result |
 | --- | --- |
-| PHP package version | Latest local tag **v1.8.0**, pointing to `8bea1a39de5be49dbae28cc1077d7ad2b0056323` (September 19). Current HEAD is later and has no version tag. `CHANGELOG.md`'s latest numbered entry and the client path alias still say **1.7.0**; the package's own `composer.json` has no version field. Tags v1.0.0–v1.8.0 exist locally. No remote publication or installed release artifact was verified. |
-| Locally installed CLI | **0.170.0**, freshly reported by the existing native executable `/Users/thorsten/.nvm/versions/node/v22.22.2/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex --version`. The installed npm manifest also says 0.170.0. The PATH launcher currently fails because its requested darwin-x64 optional dependency is absent; the ARM64 native executable works. No upgrade or repair was performed. |
-| Latest reviewed stable upstream | **0.170.0**, [`rust-v0.170.0`](https://github.com/openai/codex/releases/tag/rust-v0.170.0), published **2026-11-18T03:40:48Z**. |
-| Supported compatibility baseline | **Unclear; no minimum or supported range is declared.** Current and initial README requirements ask for a working authenticated CLI without a version. `UnsupportedCodexVersion` remains unused; `Codex::version()` parses/caches a version but does not enforce support. `supportsInteractiveTurns()` checks transport configuration, not CLI capabilities. PHP tags do not document a Codex range. |
+| Last substantive assessment | **2026-12-12** (Europe/Vienna). |
+| Repository | `code-cli/codex-cli-php` on `main`, **`f747ab94a63b9eadb0acde4761d6d58f0a8de516`**. Working tree includes local changes to Codex, Thread, RunRequest, ExecTransport, AppServerClient, RealtimeSession, RealtimeStartRequest, both relevant test files, README, changelog and this report. No dependency changes. |
+| PHP package | Latest local tag **v1.9.1** points to HEAD. Its only change from **v1.9.0** (`408bfb61b4b5fd74d8e061a963b62af9d8561c25`, the previously assessed source) is this report. Both tags include the earlier fixes. No version in [composer.json](../composer.json). [Changelog](../CHANGELOG.md) and the consumer's Composer path alias still say **1.7.0**. Remote publication unverified. |
+| Installed CLI | **0.177.3** via PATH `codex --version` and [`Codex::version()`](../src/Codex.php). The previous missing optional dependency failure did not recur. |
+| Latest reviewed public stable | **[0.177.3](https://github.com/openai/codex/releases/tag/rust-v0.177.3)**, published **2026-12-11T23:26:08Z**, [commit 58a34cd](https://github.com/openai/codex/commit/58a34cdec07973026e933ce8ee6d436df11d22b9). |
+| Supported CLI baseline | **Unclear. No supported minimum or range declared.** The review covers **0.147.0–0.177.3** (52 releases). This inventory records review coverage only. |
 
-`ThreadTest`'s `0.150.1` and interactive fixtures' `0.157.1`/`0.160.0` are
-fake-transport values, not integration certifications. Earlier release reviews
-are checkpoints, not compatibility baselines. Because a baseline cannot be
-established from repository evidence, this run assesses current code against the
-**latest stable interfaces**, retains the historical reviewed range and makes no
-blanket support promise for it. The `clientInfo.version` value **0.1.0** in
-`AppServerClient::initialize()` is a separate handshake identifier.
+The initial SDK (`1ab829f`) and [current requirements](../README.md#requirements)
+ask for a working authenticated executable. `Codex::version()` parses and caches
+the version. `supportsInteractiveTurns()` checks the injected transport.
+[`UnsupportedCodexVersion`](../src/Exception/UnsupportedCodexVersion.php) now guards explicit realtime voice selection only.
+`ThreadTest` and `AppServerTurnTransportTest` supply 0.150.1, 0.157.1 and
+0.160.0 to fakes. `AppServerClient::initialize()` sends client identity 0.1.0.
+The consumer's optional `CODEX_MINIMUM_VERSION` has no default for Codex.
+None establishes package support. The assessment uses the latest stable
+interfaces and treats experimental features separately.
 
-The latest reviewed annotated tag resolves to
-[commit `29eb79e9866b3262a777fdf8195c1b9e63684c91`](https://github.com/openai/codex/commit/29eb79e9866b3262a777fdf8195c1b9e63684c91).
-Baseline evidence is in [README requirements](../README.md),
-[`Codex::version()` / `supportsInteractiveTurns()`](../src/Codex.php),
-[the unused exception](../src/Exception/UnsupportedCodexVersion.php), tests,
-initial commit `1ab829f` and local tag history. Experimental realtime remains
-conditional on installed CLI/backend capabilities.
+- No applicable `AGENTS.md` in the package or its ancestor paths. Read
+  `code-client/AGENTS.md` for the read-only consumer check. Reviewed the local
+  tag history, including reset credits (`93c8483`), approvals (`f492150`),
+  elicitation (`6fddfcc`), hardening (`e7a0e3d`), realtime (`2925d5c`),
+  permissions (`28a0a29`), lifecycle and usage (`4f307c7`), environment and
+  collaboration (`8bea1a3`) and fixes in `408bfb6`.
+- Working-tree SHA-256 fingerprint over 102 files
+  `b1648eb8a953bdab92ca535a48b1dc14ec43ba57f0a5d5e64131b43adb85fdbe`.
+  The previous unmodified source fingerprint was
+  `ef996e790361fce3ac230c4957b3fd9dce2500f52de86f9fc966aaadaf39d48f`.
+  Input is all PHP files under `src/` and `tests/` plus `README.md`,
+  `CHANGELOG.md`, `composer.json`, `composer.lock` and `phpunit.xml.dist`.
+  Sort relative POSIX paths and concatenate each UTF-8 path, NUL, file bytes
+  and NUL. Exclude this report.
+- `code-client` HEAD `3f40226bd3ff9c66af739d33ad9835031b82bc4c`. The three
+  previously checked files (`QuotaService`, `CodexAdapter`, `CodexEventNormalizer`)
+  match `c85c99cb` and have no local edits. Composer shows the path dependency
+  at this package HEAD. No client tests run.
+- `php vendor/bin/phpunit --do-not-cache-result --no-coverage` passed
+  **152 tests, 737 assertions** (PHP 8.6.0, PHPUnit 11.5.56), up from 144/717.
+  PHP syntax checks and `git diff --check` passed. In addition to inline and
+  fake executable fixtures, validation used the installed CLI, isolated
+  temporary homes and projects, and a loopback mock Responses provider.
+  No authenticated backend calls, account changes, credit redemption,
+  tool writes, live media, software installation or publication occurred.
 
-## Fresh upstream coverage and reviewed release range
+## Fresh upstream coverage
 
-Fetched OpenAI's public [release page](https://github.com/openai/codex/releases)
-and GitHub Releases API afresh:
-[page 1](https://api.github.com/repos/openai/codex/releases?per_page=100&page=1),
-[page 2](https://api.github.com/repos/openai/codex/releases?per_page=100&page=2),
-[page 3](https://api.github.com/repos/openai/codex/releases?per_page=100&page=3) and
-[page 4](https://api.github.com/repos/openai/codex/releases?per_page=100&page=4).
-The **400 distinct records** reach stable **0.144.2**, older than the saved
-0.147.0 inventory boundary. Filtered out drafts and GitHub prereleases,
-normalized `rust-v` and `v` prefixes, accepted only anchored plain numeric
-`major.minor.patch` CLI tags, and sorted integer tuples. Alpha, beta, rc,
-preview, nightly, dev and other suffixed/non-CLI versions were excluded even
-when public. Higher 0.171/0.172 alpha tags are not stable checkpoints.
+Checked [GitHub Releases](https://github.com/openai/codex/releases) and 500
+distinct API records across [page 1](https://api.github.com/repositories/965415649/releases?per_page=100&page=1),
+[2](https://api.github.com/repositories/965415649/releases?per_page=100&page=2),
+[3](https://api.github.com/repositories/965415649/releases?per_page=100&page=3),
+[4](https://api.github.com/repositories/965415649/releases?per_page=100&page=4)
+and [5](https://api.github.com/repositories/965415649/releases?per_page=100&page=5),
+reaching below 0.147.0. Required a published, non-draft, non-prerelease record
+and a full three-part numeric CLI tag after removing optional `rust-v` or `v`.
+Excluded all suffixed builds and unrelated products. Sorted integer tuples,
+including 0.176.1 before the earlier-published 0.177.0.
 
-- Previous reviewed inventory: **0.147.0–0.167.2, 38 stable releases**.
-- Newly reviewed: **0.168.0, 0.169.0, 0.169.1 and 0.170.0**.
-- All 38 saved releases remain stable/public. Their exact note-body SHA-256,
-  publication dates and `updated_at` values are **unchanged**.
-- Retained reviewed range: **0.147.0–0.170.0, 42 stable releases**. Exact note
-  hashes and timestamps for all 42 are saved below. The fetched window contains
-  50 plain stable versions; older records do not extend the reviewed range.
-- Compared untruncated Git trees at **0.167.2, 0.168.0, 0.169.0, 0.169.1 and
-  0.170.0** (10,866 / 11,108 / 11,312 / 11,315 / 11,347 entries). Relevant
-  exec/JSONL and app-server protocol blob identities were compared across tags;
-  changed consumed account/thread/turn/item/error definitions, exec trust,
-  JSONL emitter and relevant feature/catalog source were read. Fourteen
-  downloaded endpoint source blobs were additionally verified against Git blob
-  hashes. This does not mean every upstream changed file was read.
-- All four new full release notes were read. Sparse 0.169.1 highlights were
-  supplemented with its complete 42-file tree difference and matching compare
-  API list. That patch branch diverges from 0.169.0, so tag identities were
-  checked separately rather than assuming linear ancestry. Fresh official
-  [non-interactive](https://learn.chatgpt.com/docs/non-interactive-mode) and
-  [app-server](https://learn.chatgpt.com/docs/app-server) docs corroborate current
-  workflows; tagged code controls version-specific conclusions.
-  All retained unresolved findings were reassessed against unchanged package
-  code and the latest interfaces. No intermediate CLI is runtime-certified.
+**Reconcile pagination with tags.** The list contained 51 releases in range.
+Comparing public Git tags exposed two gaps. The [individual 0.176.0 record](https://api.github.com/repos/openai/codex/releases/tags/rust-v0.176.0)
+(ID 477234267) and its [release page](https://github.com/openai/codex/releases/tag/rust-v0.176.0)
+confirm publication with both exclusion flags false. Its exact API body is
+included. The other numeric tag (0.177.2) had no public release record
+([API lookup](https://api.github.com/repos/openai/codex/releases/tags/rust-v0.177.2)
+returned 404) and is excluded. Recheck both on subsequent runs. A page timeout
+was recovered using the numeric repository endpoint. A later rate limit blocked
+a redundant pagination check after the full inventory and individual lookups.
+
+Compared untruncated Git trees for 0.170.0 and each newly reviewed release,
+including both patch branches. Reviewed release notes and selected tagged
+CLI, JSONL and app-server sources, using comparisons for sparse notes. This
+covers the consumed interfaces, without auditing every upstream change.
 
 | Newly reviewed stable release | Published (UTC) | Relevant assessment |
 | --- | --- | --- |
-| [0.168.0](https://github.com/openai/codex/releases/tag/rust-v0.168.0) | 2026-11-13T03:54:29Z | Steering/provider restoration fixes, completion content-token telemetry, optional audio and animated-image features, account-scoped history discovery. Existing consumed inputs/events remain valid. |
-| [0.169.0](https://github.com/openai/codex/releases/tag/rust-v0.169.0) | 2026-11-13T08:37:05Z | Explicit project trust for exec config/MCP, raw moderation/display and account metadata, optional gateway/settings/history APIs, terminal-error and interruption fixes. |
-| [0.169.1](https://github.com/openai/codex/releases/tag/rust-v0.169.1) | 2026-11-17T22:21:10Z | Sparse notes supplemented with tagged source: Bedrock incremental-tool defaults/commentary normalization and model catalogs. All exec/app-server protocol files match 0.169.0. |
-| [0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0) | 2026-11-18T03:40:48Z | Sandbox/child restrictions, WebSocket fallback, OAuth and Cloud reconnect fixes; optional environment/MCP and TUI realtime features. No new mandatory PHP request fields. |
+| [0.171.0](https://github.com/openai/codex/releases/tag/rust-v0.171.0) | 2026-11-20T00:44:47Z | Optional remote exec start/resume. Catalog default moves to GPT-6.2 Sol. Includes permission, steering and late-approval fixes. |
+| [0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0) | 2026-11-24T00:03:55Z | Exec resume restores saved permissions, cwd and roots when omitted. Earlier provider errors, more specific spend errors and lazy optional MCP startup. |
+| [0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0) | 2026-12-02T02:16:28Z | Shared MCP connections, optional blocking hooks, policy refresh and better transport diagnostics. No new required client method. |
+| [0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0) | 2026-12-04T02:05:06Z | Exec respects configured or saved approvals. Repeated read-only resume and sandbox fixes. Removes realtime start voice override. |
+| [0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0) | 2026-12-09T01:53:45Z | Optional Cloud exec and provider spend reads. Restricts deprecated `-c`. Fixes local roots, output blocking and resumed token accounting. |
+| [0.176.0](https://github.com/openai/codex/releases/tag/rust-v0.176.0) | 2026-12-10T19:52:23Z | Default human reviewer, JSONL message phases, spawn events, distinct search call ID, earlier authentication failure. Verified through the individual release record. |
+| [0.176.1](https://github.com/openai/codex/releases/tag/rust-v0.176.1) | 2026-12-11T04:46:14Z | [Patch comparison](https://github.com/openai/codex/compare/rust-v0.176.0...rust-v0.176.1) shows Linux musl build compatibility and version changes only. No exec or RPC source changes. |
+| [0.177.0](https://github.com/openai/codex/releases/tag/rust-v0.177.0) | 2026-12-11T00:32:06Z | Steering during compaction, workspace protection on worker resume and longer instruction loading. Verify client-side deadlines separately. |
+| [0.177.1](https://github.com/openai/codex/releases/tag/rust-v0.177.1) | 2026-12-11T05:52:49Z | [Patch comparison](https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.177.1) covers audio context estimation, safety-buffering UI state and musl builds. No exec or RPC schema change. |
+| [0.177.3](https://github.com/openai/codex/releases/tag/rust-v0.177.3) | 2026-12-11T23:26:08Z | Bundled default becomes GPT-6.3 Astra. Provider support and option filtering change. Explicit model strings still work subject to provider availability. |
 
-Stable releases retained from the November 12 review:
+## Findings and actions for 0.171.0–0.177.3
 
-| Previously reviewed stable release | Published (UTC) | Relevant assessment |
-| --- | --- | --- |
-| [0.166.0](https://github.com/openai/codex/releases/tag/rust-v0.166.0) | 2026-10-29T19:47:53Z | Preserves acknowledged permissions and reasoning accounting on resume/fork; fixes thread startup/shutdown. Adds flat item timestamps, optional native-dollar usage and metadata. No consumed command/payload removal. |
-| [0.167.0](https://github.com/openai/codex/releases/tag/rust-v0.167.0) | 2026-11-06T01:40:00Z | Managed fresh-human checkpoints require an explicit client capability; unsupported clients reject those commands. Network prompt lifecycle, failed/missing-usage compaction and realtime history fixes ship in the CLI. Optional notification/input/error additions remain tolerated. |
-| [0.167.1](https://github.com/openai/codex/releases/tag/rust-v0.167.1) | 2026-11-10T21:32:01Z | Notes contain only a changelog link. Tagged changes add default-disabled legacy Bedrock incremental tools and related core request/world-state handling. Consumed CLI/protocol schemas are unchanged from 0.167.0. |
-| [0.167.2](https://github.com/openai/codex/releases/tag/rust-v0.167.2) | 2026-11-11T22:44:46Z | Default-enables legacy GCP incremental tool updates; Bedrock's separate flag stays default-disabled. Internal provider request/compaction behavior changes, with consumed exec/app-server contracts unchanged. |
+### 1. Resolved locally — exec fork and automatic resume permissions
 
-Stable releases retained from the October 27 review:
+[`Codex`](../src/Codex.php) defaults to read-only. [`Thread::fork()`](../src/Thread.php)
+copies the sandbox, cwd and writable directories into the lazy child.
+In v1.9.1, [`ExecTransport::command()`](../src/Transport/ExecTransport.php)
+built identical fork arguments for read-only, workspace-write and full access.
+The local fix passes `--cd`, `--sandbox` and repeated `--add-dir` before
+`fork`. Model, images, schema, parent ID and prompt retain their existing
+positions relative to the subcommand. See the [updated README](../README.md#threads-resume-and-fork).
 
-| Stable release | Published (UTC) | Relevant assessment |
-| --- | --- | --- |
-| [0.164.0](https://github.com/openai/codex/releases/tag/rust-v0.164.0) | 2026-10-23T04:48:10Z | Saved session settings/compressed-history restoration, config/compaction/MCP/sandbox fixes, file-ID image results and optional APIs. |
-| [0.165.0](https://github.com/openai/codex/releases/tag/rust-v0.165.0) | 2026-10-27T20:09:38Z | Vertex AI account/provider, attached forks, conditional defaults, terminal model-not-found errors and MCP cancellation fixes. Previous checkpoint; retained findings remain below. |
+- **Resume** can restore saved state or use explicit overrides. See
+  [0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0) and
+  the [current override filters](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/lib.rs#L1883-L1910).
+  In the working tree, automatic exec resumes of new or forked threads reapply
+  sandbox and writable directories. A plain `Codex::resume($id)` still leaves
+  permissions to Codex. Passing an explicit sandbox sets
+  [`RunRequest::$overrideResumeSandbox`](../src/Transport/RunRequest.php).
+  A fork from an existing ID uses the PHP handle's settings. The SDK cannot
+  reconstruct extra roots from history.
+- **Fork** sends [launch cwd, workspace roots and sandbox or profile](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/lib.rs#L1263-L1285).
+  The [selection logic](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/lib.rs#L1796-L1879) distinguishes approval
+  inheritance from permission inheritance. [App-server restoration](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server/src/request_processors/thread_processor.rs#L5781-L5808)
+  depends on whether an override is present. A [trusted project's default
+  profile](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/core/src/config/permissions.rs#L72-L107) can allow workspace writes.
+  Thus omitting the PHP sandbox can broaden or narrow access and lose extra
+  writable roots. This was already possible at [0.170.0](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/exec/src/lib.rs#L1182-L1196).
+  It is a correction to the previous assessment. No unauthorized write was observed.
+- **Validation.** [CLI option handling](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/lib.rs#L662-L693)
+  feeds these flags into the launch configuration.
+  [`ExecTransportTest`](../tests/Transport/ExecTransportTest.php) covers all
+  three fork modes, multiple roots, automatic child resume and omitted versus
+  explicit sandbox on existing threads. A local 0.177.3 run used a mock
+  provider and two opposing launch profiles. Before the resume correction,
+  the writable child reverted to read-only and lost its extra root on the
+  next turn. Afterward, recorded turn contexts retained read-only under a
+  writable profile and workspace-write plus an extra root under a read-only
+  profile across start, fork and resume. Parent and child IDs were distinct,
+  with the child ID reused on resume. This verified recorded settings, without
+  attempting file access or testing full access outside the argument fixture.
 
-Stable release retained from the October 19 review:
+**Approvals and trust.** [0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+honors configured approvals for new exec threads and ordinarily inherits saved
+policy and reviewer on resume/fork. [0.176.0](https://github.com/openai/codex/releases/tag/rust-v0.176.0)
+defaults review to the user. [Exec warns on stderr and rejects human requests](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/approval_warning.rs).
+`CodexProcess` separates stderr from JSONL and `Thread::stream()` surfaces
+stderr on nonzero exit. Successful runs can hide warnings from result callers.
+Test denial, automatic review where configured, and the separate
+[project trust requirement](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/lib.rs#L584-L712). Do not grant trust or
+relax approvals automatically. Interactive [`threadParams()`](../src/Transport/AppServerTurnTransport.php)
+explicitly sends cwd, sandbox and `on-request` (`never` for full access) on
+start/resume/fork. It does not forward the extra writable directory list.
+Confirm intended roots for interactive use separately.
 
-| Stable release | Published (UTC) | Relevant assessment |
-| --- | --- | --- |
-| [0.163.0](https://github.com/openai/codex/releases/tag/rust-v0.163.0) | 2026-10-15T21:30:38Z | Default-enabled CLI Daybreak controls/API-key program forwarding, Code Mode interruption, cold-resume permission restoration, incomplete-response error/usage accounting, and runtime fixes. Previous checkpoint; failed-turn usage and optional API findings remain below. |
+### 2. Resolved locally — experimental realtime voice
 
-Stable releases retained from the October 11 review:
+[`RealtimeStartRequest`](../src/Value/RealtimeStartRequest.php) deprecates
+`voice` while retaining the legacy serializer. The [README](../README.md#experimental-realtime-voice)
+describes the compatibility check.
+The field exists in [0.173.0](https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/app-server-protocol/src/protocol/v2/realtime.rs#L381-L392)
+and disappears in [0.174.0](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/src/protocol/v2/realtime.rs#L317-L388).
+[Upstream change #63810](https://github.com/openai/codex/pull/63810) moved voice
+selection to ChatGPT account preferences. The [latest request](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/realtime.rs#L313-L388)
+and [start handler](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server/src/request_processors/turn_processor.rs#L1470-L1563)
+cannot apply that per-call override. A successful response need not mean the
+voice was selected. `voiceSessionId` is a correlation ID. Default starts omit
+`voice`, and transport, model, prompt, version and audio/text controls remain.
 
-| Stable release | Published (UTC) | Relevant assessment |
-| --- | --- | --- |
-| [0.160.1](https://github.com/openai/codex/releases/tag/rust-v0.160.1) | 2026-10-05T18:29:37Z | Windows remote stdio MCP environment fix; CLI runtime change. No consumed argument or payload change. |
-| [0.161.0](https://github.com/openai/codex/releases/tag/rust-v0.161.0) | 2026-10-07T15:58:45Z | Catalog/default-model, permissions, resume/history, retry, Bedrock, voice, and MCP improvements. Optional experimental `--cyber-access-program` does not affect commands that omit it. Daybreak controls/routing require opt-in. |
-| [0.162.0](https://github.com/openai/codex/releases/tag/rust-v0.162.0) | 2026-10-08T18:55:59Z | Worktree/TUI/provider/Code Mode features plus sandbox, CRLF, retry, and Windows fixes. Command-output consolidation retains consumed aggregate fields; partial-answer phase, turn lineage, and usage changes are assessed below. |
-| [0.162.1](https://github.com/openai/codex/releases/tag/rust-v0.162.1) | 2026-10-09T19:44:51Z | Multiline asynchronous-question TUI rendering and background-server feature-compatibility startup fixes; CLI runtime improvements. No consumed wire-contract removal found. |
+[`AppServerClient`](../src/AppServer/AppServerClient.php) reads the server
+build from the first product token of [`initialize.userAgent`](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v1.rs).
+An explicit voice on 0.174.0 or later or an unrecognized build raises
+`UnsupportedCodexVersion` before resume or realtime start. Omit it to retry.
+An older recognized build receives the field. The independent realtime
+protocol `version` does not participate in this check. A custom user-agent
+format may prevent legacy detection. The SDK never converts a session option
+into an [account preference write](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/common.rs#L1518-L1530).
 
-The earlier stable-release observations remain relevant historical context:
+[`RealtimeTest`](../tests/AppServer/RealtimeTest.php) covers supplied and
+omitted voice on 0.173.0, rejection and retry on 0.174.0, 0.177.3 and
+unknown builds. The installed 0.177.3 stdio server also exercised the
+rejection path in an isolated home. No live audio was tested.
 
-| Stable release retained from the October 3 review | Published (UTC) | Relevant assessment |
-| --- | --- | --- |
-| [0.158.0](https://github.com/openai/codex/releases/tag/rust-v0.158.0) | 2026-09-28T05:07:23Z | Terminal-input approval becomes a default for elevated commands; command completion now retains early output and launch failures. Image-generation background/file-backed-image improvements, sandbox fixes, and optional executor WebSocket authentication do not require new PHP wire fields. |
-| [0.159.0](https://github.com/openai/codex/releases/tag/rust-v0.159.0) | 2026-09-29T08:05:42Z | Optional `instant_interrupt`, steering continuation fixes, item-history anchors, sandbox denial preservation, and default `.aws` protections. Tagged code also adds opt-in structured circuit-breaker errors; see interruption handling below. |
-| [0.159.1](https://github.com/openai/codex/releases/tag/rust-v0.159.1) | 2026-09-29T20:32:34Z | Bundled default model changes to GPT-6.1 Sol. The package accepts model strings and can explicitly select one; no PHP API change is required. |
-| [0.159.2](https://github.com/openai/codex/releases/tag/rust-v0.159.2) | 2026-09-29T23:57:16Z | Windows console-suppression fix; CLI-only upgrade. |
-| [0.159.3](https://github.com/openai/codex/releases/tag/rust-v0.159.3) | 2026-09-30T22:57:34Z | Optional local account-security reminders; CLI UI behavior. |
-| [0.160.0](https://github.com/openai/codex/releases/tag/rust-v0.160.0) | 2026-10-01T20:19:13Z | Provider defaults/catalogs, TUI resume/fork, projectless sessions, queued-input reconnection, environment preparation, SQLite, and Windows fixes. Prior interface checkpoint; the PHP fixes are retained below. |
+### Exec JSONL, structured output, images, errors and usage
 
-## Compatibility findings
+- [Arguments](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/cli.rs) and [input construction](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/lib.rs#L1025-L1112)
+  retain `--json`, model, repeated local images, prompt, session ID for resume/fork
+  and `--output-schema`. Start still accepts color, cwd, sandbox and additional
+  directories. PHP writes and removes a temporary schema and supplies a prompt.
+  The restriction on `exec review` does not affect these calls. Remote and Cloud
+  modes are optional. The [bundled catalog](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/models-manager/models.json)
+  changed defaults again in 0.177.3. Omitted models depend on configuration
+  and provider. Explicit model names remain strings.
+- The [JSONL schema](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/exec_events.rs#L48-L146) adds optional
+  `agent_message.phase`. [`JsonlEventParser`](../src/Parser/JsonlEventParser.php)
+  keeps it in `raw()['item']['phase']`. PHP `AgentMessage::phase` stays the
+  lifecycle, e.g. `completed`. The [emitter](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L379-L438)
+  recovers missing final messages and emits paired `collab_tool_call` spawn
+  events. [`TurnResultBuilder`](../src/TurnResultBuilder.php) selects the last
+  completed message. A probe with commentary, spawn start/end, web search,
+  final answer and five usage counters returned the answer, child ID and
+  expected usage with all raw arrays intact. Add this sequence and a
+  partial-answer-only case to [parser fixtures](../tests/Parser/JsonlEventParserTest.php).
+- [Web search](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/exec_events.rs#L303-L314) now carries `call_id`
+  alongside the outer item `id`, fixing [duplicate identifiers](https://github.com/openai/codex/pull/66216).
+  This item remains `UnknownEvent`. Raw consumers should distinguish both IDs.
+  Unrecognized events and extra metadata require no typed parser changes.
+  Command output, patch kinds, reasoning and todo payloads remain readable.
+- [Early missing-login failure](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/lib.rs#L1144-L1174) can precede
+  JSONL for the default OpenAI endpoint. Test `ProcessFailed` with stderr and
+  empty stdout separately from malformed JSONL (`InvalidJsonlEvent`), timeout
+  and [`turn.failed`](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L572-L611).
+  Interrupted exec can shut down without a failure event. Interactive failures
+  still retain status and structured errors, including the new
+  [spend-limit categories](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/shared.rs).
+- [Exec completion usage](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L125-L137)
+  copies the latest total or zeros. [`Usage::fromArray()`](../src/Value/Usage.php)
+  reads input, cached input, cache-write input, output and reasoning tokens.
+  Check resumed totals against a saved baseline before summing multiple runs.
+  Interactive [`Turn`](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/thread_data.rs#L401-L428)
+  still lacks usage. PHP reconstructs successful root deltas from
+  [`last` and `total`](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/thread.rs#L2275-L2352).
+  Missing early snapshots and failed/interrupted turns remain incomplete.
+  Preserve root token events and test counters followed by failure. Zero
+  aggregate tokens cannot establish zero spending.
 
-### 1. Exec commands, JSONL, images, structured output and usage: no new required fix
+### Stdio, interactive turns, accounts, quotas and credits
 
-[`ExecTransport::command()`](../src/Transport/ExecTransport.php) still constructs
-valid start/resume/fork commands with `--json`, model, local images and output
-schema. Start-only cwd, sandbox, color and writable-root flags are omitted on
-resume/fork, which reuse persisted state. The latest
-[exec CLI arguments](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/exec/src/cli.rs)
-add optional `--trust`; existing argument forms are retained. The
-[JSONL declarations](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/exec/src/exec_events.rs)
-have the same Git blob at every compared tag from 0.167.2 through 0.170.0.
-The [JSONL emitter](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs)
-only changes its final-message output-file binding/error propagation in this
-comparison; PHP does not request that file. Its event mappings, final response
-selection and token-counter fields remain. `Usage::fromArray()` and
-`TurnResultBuilder` continue to consume them. Malformed JSONL and process
-failures retain typed exception paths. Native 0.170.0 help accepts consumed
-arguments; no authenticated exec run was made.
+- [`JsonRpcConnection::connect()`](../src/AppServer/JsonRpcConnection.php)
+  uses [`app-server --stdio`](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/cli/src/main.rs#L589-L600).
+  [`AppServerClient`](../src/AppServer/AppServerClient.php) still matches
+  [initialization](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v1.rs#L29-L57) and the
+  [RPC registry](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/common.rs). The
+  [thread](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/thread.rs) and
+  [turn](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/turn.rs) types accept the
+  existing IDs, `excludeTurns`, text, local images, `outputSchema`, steering
+  and interruption. Additional history, moderation and [item data](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/item.rs)
+  survive in raw notifications. Unknown requests still require deliberate
+  handling. Existing approval, [permission](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/permissions.rs)
+  and elicitation fixtures pass. Check steering during compaction and slow
+  startup against the interactive transport's 30-second default request timeout.
+- **Conditional migration for config overrides.** From [0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0)
+  `-c` is deprecated and [validated](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/utils/cli/src/config_override.rs)
+  against [legacy keys](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/utils/cli/src/legacy_fields.rs). PHP emits it for
+  each `AppServerTurnTransport::$configOverrides` entry. Defaults are empty.
+  The consumer's `CodexClientFactory` passes overrides. Its reasoning, model,
+  sandbox and approval keys appear in the legacy list. Check nested MCP and
+  environment keys in each deployment. Test one accepted key and one unknown
+  key, then migrate unsupported settings to dedicated options or configuration.
+- [Account read](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L629-L650)
+  still accepts `refreshToken: false`. [Rate-limit reads](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L352-L389)
+  can omit params. [Reset-credit consumption](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L447-L476)
+  keeps `idempotencyKey`, optional `creditId` and the four outcomes `reset`,
+  `nothingToReset`, `noCredit`, `alreadyRedeemed` matched by the strict
+  [transport](../src/Transport/AppServerTransport.php). Generic windows,
+  additional buckets, balances and nullable reset details still map. The
+  [sparse merge rule](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L830-L858)
+  and the `ordinaryUsageAllowed` concern in finding 7 remain.
+- **Optional provider-aware quota support.** Since 0.175.0 an optional `threadId`
+  selects a loaded thread's provider. PHP opens a separate client for `quota()`
+  and reads the default non-project provider. A [configured usage endpoint](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/app-server/README.md#L1034-L1065)
+  can return `individualLimit` with both windows null and no ChatGPT reset
+  credits. [`QuotaMapper`](../src/AppServer/QuotaMapper.php) preserved the raw
+  data in synthetic USD cases including unlimited and rounded zero with either
+  value of `spendControlReached`. Use that flag for gateway caps. Preserve
+  decimal strings, distinguish `usd` from `credit`, and avoid interpreting an
+  unlimited placeholder as a percentage. A scoped `usageUnavailable` error
+  must not trigger a retry against another account. `JsonRpcException` keeps
+  RPC error data. The consumer's `QuotaService::windowsAvailable()` requires at
+  least one numeric window, so gateway-only snapshots can fail this check.
+  Validate provider identity, sparse updates and explicit ordinary-usage denial
+  separately. Typed gateway support is optional for the package.
 
-Unknown exec events/items become `UnknownEvent`; additional fields survive in
-`raw()`. Parser fixtures cover this tolerance. Optional web-search/image output
-and metadata do not themselves break parsing. Local image and schema inputs
-remain valid; typed generated-image/file-ID handling remains optional. The
-[official non-interactive reference](https://learn.chatgpt.com/docs/non-interactive-mode)
-corroborates JSONL, schema and resume behavior. Calls omitting a model inherit
-CLI/provider defaults; explicit model strings remain accepted. Optional
-`--worktree`, Cyber controls and deliberate trust support are unexposed.
-Finding 13 covers the new project-trust behavior and runtime/default changes.
+### CLI-only changes and remaining limits
 
-### 2. App-server launch, RPCs, quotas and credits: consumed contracts retained
+MCP startup/sharing, plugin hooks, provider routing, model defaults, TUI,
+Linux packaging, retry/interruption and platform fixes ship upstream. The
+installed launcher already reports the latest reviewed stable. No installation
+is needed for this assessment. The compatibility verdict concerns current
+package code. Remote publication, every consumer override, live restoration,
+billing, backend defaults and experimental capabilities remain unverified.
 
-[`JsonRpcConnection::connect()`](../src/AppServer/JsonRpcConnection.php) launches
-`codex app-server --stdio`, accepted by the latest
-[CLI](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/cli/src/main.rs)
-and native help as equivalent to `--listen stdio://`.
-[`AppServerClient`](../src/AppServer/AppServerClient.php) initializes,
-acknowledges `initialized` and sends account, quota/reset-credit, thread
-start/resume/fork and turn start/steer/interrupt methods retained by the
-[RPC registry](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/app-server-protocol/src/protocol/common.rs).
-Consumed fields remain valid; registry/settings/history additions introduce no
-mandatory calls for current workflows.
+## Retained findings from earlier stable releases
 
-The [account/quota schema](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/app-server-protocol/src/protocol/v2/account.rs)
-adds optional account `userId` and gateway OAuth/security APIs. **Consumed quota,
-credit, reset-credit parameters and all four reset-credit outcomes are unchanged**
-from 0.167.2. This matters because `AppServerTransport` strictly enumerates
-reset-credit outcomes, while `QuotaMapper` accepts additional quota fields and
-preserves them in `Quota::raw`. Generic windows, additional buckets, credit and
-nullable reset-credit details remain mapped. `Account` uses a provider-type
-string and keeps the full original response, including workspace/user metadata.
-The ordinary-usage consumer watch item remains unresolved (finding 7).
-No account/backend or credit-consumption operation was exercised.
-
-Unknown notifications remain `UnknownEvent` with original raw data. New provider,
-gateway/device-sign-in, account security, environment/settings and history APIs
-are optional. The [official app-server reference](https://learn.chatgpt.com/docs/app-server)
-corroborates initialization, account, quota and reset-credit workflows. Managed
-human-command capability requirements remain as described in finding 12.
+Findings 3–13 below preserve earlier evidence and open questions. Their tagged
+behavior is historical. The current review above supersedes the earlier account
+of fork inheritance, exec message phases, voice overrides and installed CLI.
+The prior fixes are present in both v1.9 tags and still covered by fixtures.
 
 ### 3. Resolved: known interactive item translations and original payloads
 
@@ -304,8 +359,8 @@ rejected before starting the server.
 transport/client path: it verifies the parent-ID fork request, returned child ID,
 subsequent resume routing, configuration, and absence of `thread/start`. It also
 covers invalid child IDs. Upstream performs the history copy; authenticated
-history inheritance remains a live-validation limit. Exec fork construction and
-the existing fake-transport `ThreadTest` retain their behavior.
+history inheritance remains a live-validation limit. Finding 1 covers the separate
+exec fork permissions issue.
 
 ### 6. Steering and child-thread handling: prior gap resolved/new local behavior assessed
 
@@ -378,7 +433,8 @@ are CLI behavior; a denied write is not evidence of a PHP serialization break.
 The [experimental realtime schema](https://github.com/openai/codex/blob/rust-v0.165.0/codex-rs/app-server-protocol/src/protocol/v2/realtime.rs)
 adds optional `voiceSessionId` at 0.164.0; `RealtimeStartRequest` may omit it.
 `RealtimeSession`, start/audio/text values and WebRTC/existing-call transports
-retain consumed wire forms. Optional startup/history/handoff/voice-correlation
+retained those wire forms at 0.165.0. See finding 2 for the 0.174.0 voice
+change. Optional startup/history/handoff/voice-correlation
 controls are not required. Backend availability and live media remain unverified.
 
 The async-input watch item remains optional: stable agent-message
@@ -404,8 +460,8 @@ because upstream exposes them.
   keeps `text` and optional semantic `phase`. `NotificationTranslator::item()`
   still reads text, and the complete semantic phase survives in `raw()`.
   PHP `AgentMessage::phase` is the item lifecycle (`started`/`completed`), not
-  that semantic phase. The unchanged exec emitter omits semantic phase and
-  [selects the latest agent message](https://github.com/openai/codex/blob/rust-v0.162.1/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L387-L403),
+  that semantic phase. The 0.162.1 exec emitter omitted semantic phase and
+  [selected the latest agent message](https://github.com/openai/codex/blob/rust-v0.162.1/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L387-L403),
   consistent with `TurnResultBuilder::build()`. No new completion or response
   failure is demonstrated. Typed semantic phases and combining/displaying
   partial answers remain optional product decisions. The previously reviewed
@@ -473,8 +529,7 @@ because upstream exposes them.
 - **Cold-resume permissions and runtime fixes.** The
   [thread resume implementation](https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/app-server/src/request_processors/thread_processor.rs#L4040-L4167)
   restores stored permissions/network grants while respecting explicit
-  overrides and managed policy. `ExecTransport::command()` already omits
-  start-only permission flags on resume/fork; interactive
+  overrides and managed policy. See finding 1 for exec options. Interactive
   `AppServerTurnTransport::threadParams()` explicitly supplies sandbox and
   approval settings. Check persisted grants without overrides separately from
   explicit overrides. Network-proxy enforcement, standard-shell execution
@@ -513,7 +568,7 @@ because upstream exposes them.
   calls. Unknown notifications and extra fields remain observable through raw
   payloads. New realtime v3
   [voices](https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/protocol/src/protocol.rs#L256-L403)
-  fit `RealtimeStartRequest`'s string voice/version fields; the
+  fit the then-current voice and version fields. The
   [start/stop RPC implementation](https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/app-server/src/request_processors/turn_processor.rs#L1212-L1407)
   retains the package's consumed operations despite new core attachment/session
   behavior. MCP
@@ -531,7 +586,7 @@ because upstream exposes them.
   The [previously reviewed thread processor](https://github.com/openai/codex/blob/rust-v0.165.0/codex-rs/app-server/src/request_processors/thread_processor.rs)
   preserves explicit overrides and restores saved settings when absent. PHP
   `threadParams()` still explicitly sends sandbox/approval settings and any
-  selected model; `ExecTransport` omits start-only runtime flags on resume/fork.
+  selected model. Finding 1 describes the revised exec arguments.
   The new [fork fields](https://github.com/openai/codex/blob/rust-v0.165.0/codex-rs/app-server-protocol/src/protocol/v2/thread.rs)
   `attachToSource` and `experimentalDisablePredictionMcp` both default false.
   Omitted/false attachment explicitly creates an ordinary fork; prediction MCP
@@ -620,8 +675,8 @@ because upstream exposes them.
   prefer owner-known applied settings over stale turn context; the
   [thread processor](https://github.com/openai/codex/blob/rust-v0.167.2/codex-rs/app-server/src/request_processors/thread_processor.rs)
   preserves explicit sandbox/profile and approval overrides. PHP interactive
-  `threadParams()` supplies explicit sandbox/approval settings; exec omits those
-  start-only flags on resume/fork. Both existing request styles remain valid.
+  `threadParams()` supplies explicit sandbox and approval settings. See finding 1
+  for the exec changes.
   [Reasoning-accounting changes](https://github.com/openai/codex/pull/57839/files)
   persist whether last usage already includes reasoning, avoiding recounting it
   on resume/fork. Public consumed token counters are not renamed. The
@@ -685,14 +740,14 @@ because upstream exposes them.
   authentication, model catalogs, standalone packaging and TUI fixes ship in
   the CLI. No PHP install/upgrade was performed.
 
-### 13. New 0.168.0–0.170.0 changes and focused impact
+### 13. Retained 0.168.0–0.170.0 changes and focused impact
 
 - **Project trust now stays explicit in exec.**
   [0.169.0](https://github.com/openai/codex/releases/tag/rust-v0.169.0) corrects
   implicit project trust under `--sandbox workspace-write`. Untrusted project
   configuration and MCP servers stay disabled; the command can run with those
   layers omitted and warning on stderr. The
-  [latest exec implementation](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/exec/src/lib.rs#L551)
+  [0.170.0 exec implementation](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/exec/src/lib.rs#L551)
   only persists trust when the caller explicitly requests `--trust` and no saved
   decision exists; an explicitly untrusted project is refused. The embedded
   exec app-server uses a default cwd rather than granting trust through explicit
@@ -754,7 +809,7 @@ because upstream exposes them.
   and duration budgeting. This supersedes the runtime rejection noted for the
   older 0.167.2 build in finding 12; PHP still sends text/local-image inputs.
   GIF generation remains feature-gated and default-disabled in the
-  [latest feature source](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/features/src/lib.rs).
+  [0.170.0 feature source](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/features/src/lib.rs).
   Generated image/animation payloads remain raw. The
   [realtime RPC schema](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/app-server-protocol/src/protocol/v2/realtime.rs)
   is unchanged from 0.167.2; TUI WebRTC negotiation does not require new PHP
@@ -767,7 +822,7 @@ because upstream exposes them.
   exec/app-server protocol file matches 0.169.0. Tagged changes default-enable
   Bedrock legacy incremental tools, normalize its completed commentary and add
   GPT-6.2 Sol/Astra catalogs. The
-  [latest features](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/features/src/lib.rs)
+  [0.170.0 features](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/features/src/lib.rs)
   and [catalog](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/models-manager/models.json)
   retain those defaults/catalog entries. Other new defaults include retained
   client-tool outputs, unified image budgeting, untrusted context as tool output
@@ -778,89 +833,80 @@ because upstream exposes them.
   HTTP fallback, MCP OAuth races, Cloud reconnection and Windows runtime fixes
   ship upstream. New same-name MCP/environment support is experimental.
   These changes may improve execution but do not by themselves require a PHP
-  release. Native 0.170.0 is already installed; its failing Node/PATH launcher
-  is a separate local environment problem, not a demonstrated protocol break.
+  release.
 
-## Actions and focused validation
+## Other unresolved questions
 
-| Classification | Action and focused validation |
-| --- | --- |
-| **Required new compatibility fixes** | None established for consumed interfaces through 0.170.0. Retained corrections are present in current committed code. |
-| **Resolved: mappings and completion** | Known command status, object patch kinds, original raw notifications/errors and interrupted status remain covered by passing fixtures. `TurnResult::errors()` communicates non-success; process exit 0 alone remains insufficient. |
-| **Resolved: fork, steering and usage** | Actual `thread/fork` request/child routing, invalid child IDs, subsequent resume, immediate/late steering, child-thread filtering and successful-turn usage reconstruction remain covered by fake-server tests. Validate history/settings inheritance and nested-tool interruption in an isolated live workflow when needed. |
-| **Recommended consumer review** | Honor known backend ordinary-usage permission before admission/retry. Validate positive percentages plus explicit `ordinaryUsageAllowed=false`, absent/null and sparse updates without erasing full quota data. |
-| **Delivery and support-range documentation** | Current fixes are committed after local v1.8.0; deliver through the normal package release process if distributing the tagged artifact. Align numbered changelog/client alias and document a CLI minimum/range per transport after integration validation. No new implementation fix is inferred from tag/version differences alone. |
-| **Optional managed-human workflow** | Add `requiredHumanApproval` only with a real human UI for managed `prompt-user` commands; current exec/PHP clients reject these protected commands without a capable connection. Validate rejection and one-time decisions. Existing automated approval callbacks do not establish this capability. |
-| **Optional typed feature support** | Moderation/display, content-token telemetry, account user IDs and new settings/history APIs can remain raw or uncalled. Item timestamps, workspace/account-session details, native-dollar billing, image generation/file IDs and section notifications can remain raw. Retain attached/prediction forks, sampling/memory/diagnostic APIs, richer questions/plans, semantic phases/lineage, Cyber/worktree/history/routing and realtime watch items. Add targeted validation when implementing a feature. |
-| **Usage completeness watch item** | Consume typed root token updates for failed-turn accounting or consider aggregate failure/interruption support. Validate counters followed by failure/interruption and total deltas against a known baseline; zero aggregate usage does not prove zero spending. |
-| **Focused latest-stable integration checks** | Check explicit project trust and local config/MCP discovery in isolated profiles, moderated replay presentation if used, then persisted approval/permissions versus explicit resume/fork overrides, reasoning accounting across history restoration, flat timed items, terminal policy/model errors and failed usage. For affected deployments, validate GCP incremental tools and optional managed-human rules. No authenticated backend checks were run. |
-| **CLI-only upgrades / environment** | Runtime/auth/sandbox/MCP, provider defaults and TUI changes ship in Codex. Native CLI and npm manifest report 0.170.0; the PATH launcher fails on a missing darwin-x64 optional dependency. Repair/select a working launcher through the normal environment process if needed. No software was installed, upgraded or repaired. |
-
-## Unresolved uncertainties and limits
-
-- **No declared compatibility baseline or supported range.** Initial/current
-  requirements, tags and fake CLI versions do not establish a CLI minimum.
-  Latest PHP v1.8.0 predates committed corrections; no published artifact was
-  verified. The verdict concerns current repository code and latest consumed
-  stable interfaces, not every CLI version in the historical review range.
-- Static tag review, native help and fake-server tests do not certify live turns,
-  history/fork restoration, account/provider routing, quotas, reset-credit
-  redemption, approvals, human-command rules, steering latency or realtime.
-  No authenticated API or trust mutation was performed. PATH launcher failure
-  prevents normal default-binary use in this environment; native help succeeds.
-- Ordinary-usage admission in the inspected consumer still ignores backend
-  permission retained in `Quota::raw`. Sparse updates require caller-side
-  merging/refetching. Successful usage reconstruction needs sufficiently complete
-  root updates; failed/interrupted result aggregates may omit reported spending.
-  All these retained limitations persist in unchanged code.
-- Managed human commands are rejected without a capable human client. Typed
-  plans/questions, message phases, moderation/display, content-token/billing/
-  image metadata and optional audio/settings/history APIs remain incomplete
-  feature support. Raw preservation does not implement a recovered-answer UI's
-  display instructions. Schema presence does not prove backend availability.
-- Exec's explicit project-trust requirement can change local config/MCP
-  availability. The wrapper exposes no deliberate `--trust` choice; consumers
-  needing it must establish trust through their normal setup. The review did
-  not authorize or change actual trust. Interactive explicit-cwd and exec
-  embedded-client paths should be checked separately for intended deployments.
-- Historical 0.157.1 highlights remain incomplete; retained
+- Document a supported minimum per transport after integration validation.
+  Align the numbered changelog and consumer path alias when appropriate.
+  Local tags alone do not verify distribution.
+- Historical 0.157.1 highlights remain incomplete. The retained
   [tag comparison](https://github.com/openai/codex/compare/rust-v0.157.0...rust-v0.157.1)
-  and consumed-source evidence remain. Sparse 0.167.1 and 0.169.1 notes were
-  supplemented by tagged changes; neither sparse notes nor a changelog link
-  alone establish support.
-- The 400-record inventory covers every saved/new stable release, not every
-  older release. Full tree comparisons, selected source reads and blob checks
-  support the consumed-interface findings, not a line-by-line audit of every
-  upstream change. Exploratory source-path 404s were recovered using verified
-  tagged paths; no required source gap remained. This run's detailed comparison
-  is **0.167.2–0.170.0**. Findings 3–12 retain earlier verified observations,
-  reassessed against unchanged package code; their older tagged behavior is
-  historical where explicitly superseded by finding 13.
+  and source observations still apply. The 0.167.1, 0.169.1, 0.176.1 and
+  0.177.1 summaries rely on source comparisons for sparse notes.
+- Test managed human approvals only with an appropriate human interface.
+  Moderation display, plan/question presentation, billing, image references,
+  worktree and history controls remain optional. Raw storage alone does not
+  implement a display policy or provide typed feature support.
 
-## What changed since the previous report
+## Earlier release summaries
 
-Reviewed **four new stable releases, 0.168.0, 0.169.0, 0.169.1 and 0.170.0**,
-advancing the review checkpoint from 0.167.2 to **0.170.0** (November 18).
-All **38** previous note hashes and publication/update timestamps are unchanged;
-**42** stable releases are now retained. New findings cover explicit exec project
-trust, moderation/display and completion telemetry, account/environment/history
-APIs, enabled uploaded audio, provider/default changes and runtime fixes.
-No new mandatory PHP compatibility fix was established; the verdict remains
-**No update needed for current code**.
+| Stable release retained from November 19 | Published (UTC) | Relevant assessment |
+| --- | --- | --- |
+| [0.168.0](https://github.com/openai/codex/releases/tag/rust-v0.168.0) | 2026-11-13T03:54:29Z | Steering/provider restoration fixes, completion content-token telemetry, optional audio and animated-image features, account-scoped history discovery. Existing consumed inputs/events remain valid. |
+| [0.169.0](https://github.com/openai/codex/releases/tag/rust-v0.169.0) | 2026-11-13T08:37:05Z | Explicit project trust for exec config/MCP, raw moderation/display and account metadata, optional gateway/settings/history APIs, terminal-error and interruption fixes. |
+| [0.169.1](https://github.com/openai/codex/releases/tag/rust-v0.169.1) | 2026-11-17T22:21:10Z | Sparse notes supplemented with tagged source: Bedrock incremental-tool defaults/commentary normalization and model catalogs. All exec/app-server protocol files match 0.169.0. |
+| [0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0) | 2026-11-18T03:40:48Z | Sandbox/child restrictions, WebSocket fallback, OAuth and Cloud reconnect fixes; optional environment/MCP and TUI realtime features. No new mandatory PHP request fields. |
 
-Package HEAD, its 102-file fingerprint and the relevant consumer checkout are
-unchanged. All **144 tests / 717 assertions** pass, with focused read-only raw
-payload probes. Installed native CLI is now **0.170.0**; its help probes pass,
-but the PATH launcher currently fails on a missing optional dependency,
-superseding the previous working-launcher observation. No repair was made.
-Existing quota-admission, sparse-state, failed-turn usage, human-command,
-optional presentation and delivery/baseline findings are retained.
+Stable releases retained from the November 12 review:
+
+| Previously reviewed stable release | Published (UTC) | Relevant assessment |
+| --- | --- | --- |
+| [0.166.0](https://github.com/openai/codex/releases/tag/rust-v0.166.0) | 2026-10-29T19:47:53Z | Preserves acknowledged permissions and reasoning accounting on resume/fork; fixes thread startup/shutdown. Adds flat item timestamps, optional native-dollar usage and metadata. No consumed command/payload removal. |
+| [0.167.0](https://github.com/openai/codex/releases/tag/rust-v0.167.0) | 2026-11-06T01:40:00Z | Managed fresh-human checkpoints require an explicit client capability; unsupported clients reject those commands. Network prompt lifecycle, failed/missing-usage compaction and realtime history fixes ship in the CLI. Optional notification/input/error additions remain tolerated. |
+| [0.167.1](https://github.com/openai/codex/releases/tag/rust-v0.167.1) | 2026-11-10T21:32:01Z | Notes contain only a changelog link. Tagged changes add default-disabled legacy Bedrock incremental tools and related core request/world-state handling. Consumed CLI/protocol schemas are unchanged from 0.167.0. |
+| [0.167.2](https://github.com/openai/codex/releases/tag/rust-v0.167.2) | 2026-11-11T22:44:46Z | Default-enables legacy GCP incremental tool updates; Bedrock's separate flag stays default-disabled. Internal provider request/compaction behavior changes, with consumed exec/app-server contracts unchanged. |
+
+Stable releases retained from the October 27 review:
+
+| Stable release | Published (UTC) | Relevant assessment |
+| --- | --- | --- |
+| [0.164.0](https://github.com/openai/codex/releases/tag/rust-v0.164.0) | 2026-10-23T04:48:10Z | Saved session settings/compressed-history restoration, config/compaction/MCP/sandbox fixes, file-ID image results and optional APIs. |
+| [0.165.0](https://github.com/openai/codex/releases/tag/rust-v0.165.0) | 2026-10-27T20:09:38Z | Vertex AI account/provider, attached forks, conditional defaults, terminal model-not-found errors and MCP cancellation fixes. Previous checkpoint; retained findings remain below. |
+
+Stable release retained from the October 19 review:
+
+| Stable release | Published (UTC) | Relevant assessment |
+| --- | --- | --- |
+| [0.163.0](https://github.com/openai/codex/releases/tag/rust-v0.163.0) | 2026-10-15T21:30:38Z | Default-enabled CLI Daybreak controls/API-key program forwarding, Code Mode interruption, cold-resume permission restoration, incomplete-response error/usage accounting, and runtime fixes. Previous checkpoint; failed-turn usage and optional API findings remain below. |
+
+Stable releases retained from the October 11 review:
+
+| Stable release | Published (UTC) | Relevant assessment |
+| --- | --- | --- |
+| [0.160.1](https://github.com/openai/codex/releases/tag/rust-v0.160.1) | 2026-10-05T18:29:37Z | Windows remote stdio MCP environment fix; CLI runtime change. No consumed argument or payload change. |
+| [0.161.0](https://github.com/openai/codex/releases/tag/rust-v0.161.0) | 2026-10-07T15:58:45Z | Catalog/default-model, permissions, resume/history, retry, Bedrock, voice, and MCP improvements. Optional experimental `--cyber-access-program` does not affect commands that omit it. Daybreak controls/routing require opt-in. |
+| [0.162.0](https://github.com/openai/codex/releases/tag/rust-v0.162.0) | 2026-10-08T18:55:59Z | Worktree/TUI/provider/Code Mode features plus sandbox, CRLF, retry, and Windows fixes. Command-output consolidation retains consumed aggregate fields; partial-answer phase, turn lineage, and usage changes are assessed below. |
+| [0.162.1](https://github.com/openai/codex/releases/tag/rust-v0.162.1) | 2026-10-09T19:44:51Z | Multiline asynchronous-question TUI rendering and background-server feature-compatibility startup fixes; CLI runtime improvements. No consumed wire-contract removal found. |
+
+The earlier stable-release observations remain relevant historical context:
+
+| Stable release retained from the October 3 review | Published (UTC) | Relevant assessment |
+| --- | --- | --- |
+| [0.158.0](https://github.com/openai/codex/releases/tag/rust-v0.158.0) | 2026-09-28T05:07:23Z | Terminal-input approval becomes a default for elevated commands; command completion now retains early output and launch failures. Image-generation background/file-backed-image improvements, sandbox fixes, and optional executor WebSocket authentication do not require new PHP wire fields. |
+| [0.159.0](https://github.com/openai/codex/releases/tag/rust-v0.159.0) | 2026-09-29T08:05:42Z | Optional `instant_interrupt`, steering continuation fixes, item-history anchors, sandbox denial preservation, and default `.aws` protections. Tagged code also adds opt-in structured circuit-breaker errors; see interruption handling below. |
+| [0.159.1](https://github.com/openai/codex/releases/tag/rust-v0.159.1) | 2026-09-29T20:32:34Z | Bundled default model changes to GPT-6.1 Sol. The package accepts model strings and can explicitly select one; no PHP API change is required. |
+| [0.159.2](https://github.com/openai/codex/releases/tag/rust-v0.159.2) | 2026-09-29T23:57:16Z | Windows console-suppression fix; CLI-only upgrade. |
+| [0.159.3](https://github.com/openai/codex/releases/tag/rust-v0.159.3) | 2026-09-30T22:57:34Z | Optional local account-security reminders; CLI UI behavior. |
+| [0.160.0](https://github.com/openai/codex/releases/tag/rust-v0.160.0) | 2026-10-01T20:19:13Z | Provider defaults/catalogs, TUI resume/fork, projectless sessions, queued-input reconnection, environment preparation, SQLite, and Windows fixes. Prior interface checkpoint; the PHP fixes are retained below. |
 
 ## Checkpoint for subsequent runs
 
 Use this file as the persistent review state. Fetch releases fresh and paginate
 to cover this inventory; filter stability flags and numeric versions before
-comparison. Compare new stable releases, the exact note-body hashes below,
+comparison. Reconcile numeric tags with individual release lookups, especially
+when a previously verified record is missing from pagination. Compare new
+stable releases, the exact note-body hashes below,
 publication/stability metadata, and relevant package source/history/working-tree
 changes. Reassess every unresolved finding even when no newer stable exists.
 An input-fingerprint or repository revision change triggers inspection, not an
@@ -920,3 +966,13 @@ They are comparison snapshots, not support certifications.
 | [0.169.0](https://github.com/openai/codex/releases/tag/rust-v0.169.0) | 2026-11-13T08:37:05Z | 2026-11-13T08:39:10Z | `d6cbab2b561d631d647a60f3c6fd7ae3d3f4a5a4c53243fdb35a63b9296a94e3` |
 | [0.169.1](https://github.com/openai/codex/releases/tag/rust-v0.169.1) | 2026-11-17T22:21:10Z | 2026-11-17T22:22:49Z | `0b23a867b21b990f3cede569e3f9b22ecdaa606dc817784c61d5f05686127eb7` |
 | [0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0) | 2026-11-18T03:40:48Z | 2026-11-18T03:45:39Z | `b3de3d55463e2d7b52e559fedd576e416b977389752595d9072aaa64210249ed` |
+| [0.171.0](https://github.com/openai/codex/releases/tag/rust-v0.171.0) | 2026-11-20T00:44:47Z | 2026-11-20T00:47:14Z | `42f191392eadf5e17ccf8ab1a572934d143537643d7062fe7dd40331f9393ef0` |
+| [0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0) | 2026-11-24T00:03:55Z | 2026-11-24T00:06:41Z | `6e7016930ddb618da40c4e2f7870bc3b0ea8a63a2ee7b005f11f85d7722a6822` |
+| [0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0) | 2026-12-02T02:16:28Z | 2026-12-02T02:19:06Z | `af5b6d3412a4d9a0f39c309f1b6d1e3dccd0212cf5480fb42621bf88e091137c` |
+| [0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0) | 2026-12-04T02:05:06Z | 2026-12-04T02:06:59Z | `4d2555d96056c4c27d0b60f346ef3b2e978eecf83fa5b46a0f9b2a8a3979b695` |
+| [0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0) | 2026-12-09T01:53:45Z | 2026-12-09T01:56:07Z | `8e9aa3e04e99bf97fd6b87794b3ca26ea139b4dd1847869050c14b355c78f597` |
+| [0.176.0](https://github.com/openai/codex/releases/tag/rust-v0.176.0) | 2026-12-10T19:52:23Z | 2026-12-10T19:55:03Z | `d53e4f8eab93dd43556b6443e17a40d11d656e1493592fc6c95847191c2e954b` |
+| [0.176.1](https://github.com/openai/codex/releases/tag/rust-v0.176.1) | 2026-12-11T04:46:14Z | 2026-12-11T04:48:01Z | `29a29b075bcfdeee69f7dc1d3f112a745a7f4b76dff8e9f33fcfef73ecaec5ef` |
+| [0.177.0](https://github.com/openai/codex/releases/tag/rust-v0.177.0) | 2026-12-11T00:32:06Z | 2026-12-11T00:33:58Z | `ea7a332aa7551ea1e4d7faac0786661db6c62705e003a54d999c78882cc34333` |
+| [0.177.1](https://github.com/openai/codex/releases/tag/rust-v0.177.1) | 2026-12-11T05:52:49Z | 2026-12-11T05:55:21Z | `e16dcce160e38f82c78f6d4a8ec474516ab0ebbdff374ef5c5dad3d7ce2f09ac` |
+| [0.177.3](https://github.com/openai/codex/releases/tag/rust-v0.177.3) | 2026-12-11T23:26:08Z | 2026-12-11T23:28:18Z | `6d26b2f927e99ad8b46cc7839265a5afad00d6ce75194d36cac2f778d7806e2c` |

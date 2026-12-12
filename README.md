@@ -88,8 +88,9 @@ original payload through `$event->raw()`.
 
 ## Threads, resume, and fork
 
-After the first successful turn, following calls automatically use
-`codex exec resume <thread-id>`:
+After the first successful turn, a thread created with `$codex->thread()`
+automatically resumes by ID. The exec transport reapplies the sandbox and
+extra writable directories on each turn.
 
 ```php
 $thread->run('Analyze this project.');
@@ -110,8 +111,15 @@ $branch->run('Try the alternative implementation.');
 Interactive threads use app-server `thread/fork` to branch the parent's stored
 history, then resume the returned child thread on subsequent turns.
 
-The current Codex CLI does not accept `--cd`, `--sandbox`, or `--add-dir` on its
-resume/fork subcommands; those turns retain the thread's persisted runtime state.
+For exec, `$codex->resume($id)` leaves the saved workspace and permissions to
+Codex. Its effective settings can also depend on local configuration. Pass
+`sandbox: Sandbox::ReadOnly` to explicitly request a read-only resume.
+
+An exec fork starts with the PHP thread's working directory, sandbox and
+extra writable directories. The SDK places those options before `fork`.
+When forking a handle created with `resume()`, the SDK only knows the local
+options on that handle. The default fork sandbox is read-only. The SDK does
+not look up the original thread's extra writable directories.
 
 ## Interactive app-server turns
 
@@ -333,7 +341,14 @@ where supported.
 
 Omitting `prompt` retains the server default. Use `prompt: null, omitPrompt: false`
 to explicitly disable it, or `prompt: ''` for empty instructions. Optional false
-flags are preserved. Version and voice are passed through to the server.
+flags are preserved. `version` selects the realtime protocol.
+
+Omit `voice` to use the server's voice preference. Codex 0.174.0 removed
+per-session voice selection. The deprecated `voice` argument is forwarded
+only when the app-server handshake identifies an older build. Supplying it
+on a newer or unrecognized build raises `UnsupportedCodexVersion` before
+the session resumes or starts. You can retry without `voice`. The SDK never
+changes account voice preferences.
 
 Notifications expose transcript, audio, SDP, version, item ID, error, and closure
 fields. Unstable item payloads remain raw JSON in `item`; `params` and `raw` retain

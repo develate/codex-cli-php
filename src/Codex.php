@@ -98,6 +98,7 @@ final class Codex
             timeout: $this->timeout,
             threadId: $id,
             nextMode: RunMode::Resume,
+            overrideResumeSandbox: $sandbox !== null,
         );
     }
 

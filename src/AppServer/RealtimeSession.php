@@ -22,11 +22,8 @@ final class RealtimeSession
     public function start(RealtimeStartRequest $request): void
     {
         $this->assertOpen();
-        if (!isset($this->loadedThreads[$request->threadId])) {
-            $this->client->threadResume($request->threadId);
-            $this->loadedThreads[$request->threadId] = true;
-        }
-        $this->client->realtimeStart($request);
+        $this->client->realtimeStart($request, resumeThread: !isset($this->loadedThreads[$request->threadId]));
+        $this->loadedThreads[$request->threadId] = true;
     }
 
     public function appendAudio(RealtimeAudioChunk $audio, string $threadId): void

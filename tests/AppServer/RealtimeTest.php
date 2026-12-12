@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace Develate\CodexCli\Tests\AppServer;
 
 use Develate\CodexCli\AppServer\RealtimeNotification;
+use Develate\CodexCli\Exception\UnsupportedCodexVersion;
 use Develate\CodexCli\Transport\AppServerTransport;
 use Develate\CodexCli\Value\RealtimeAudioChunk;
 use Develate\CodexCli\Value\RealtimeStartRequest;
 use Develate\CodexCli\Value\RealtimeTextRole;
 use Develate\CodexCli\Value\RealtimeTransport;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class RealtimeTest extends TestCase
@@ -74,6 +76,52 @@ final class RealtimeTest extends TestCase
         self::assertSame('hello aloud', $messages[6]->params->text);
         self::assertSame('thread-1', $messages[7]->params->threadId);
         $session->close();
+    }
+
+    #[DataProvider('serversWithoutVoiceOverrides')]
+    public function testUnsupportedVoiceIsRejectedBeforeResumingAndTheSessionCanRetry(string $userAgent): void
+    {
+        $requests = tempnam(sys_get_temp_dir(), 'codex-realtime-');
+        $session = (new AppServerTransport($this->server([], $requests, $userAgent)))->realtime();
+        try {
+            $session->start(new RealtimeStartRequest('t', voice: 'cedar'));
+            self::fail('An unsupported per-session voice must not be silently ignored.');
+        } catch (UnsupportedCodexVersion $error) {
+            self::assertStringContainsString('voice', $error->getMessage());
+        }
+
+        $session->start(new RealtimeStartRequest('other', version: 'v3'));
+        $session->close();
+        $messages = array_map('json_decode', file($requests, FILE_IGNORE_NEW_LINES));
+        self::assertSame(['initialize', 'initialized', 'thread/resume', 'thread/realtime/start'], array_column($messages, 'method'));
+        self::assertSame('other', $messages[2]->params->threadId);
+        self::assertSame(['threadId' => 'other', 'outputModality' => 'audio', 'version' => 'v3'], (array) $messages[3]->params);
+    }
+
+    public static function serversWithoutVoiceOverrides(): iterable
+    {
+        yield 'removed' => ['develate_codex_cli_php/0.174.0 (macOS) unknown (develate_codex_cli_php; 0.1.0)'];
+        yield 'current' => ['codex_cli_rs/0.177.3 (Linux)'];
+        yield 'unknown' => ['unknown'];
+    }
+
+    public function testOlderServersReceiveVoiceOnlyWhenSelected(): void
+    {
+        $requests = tempnam(sys_get_temp_dir(), 'codex-realtime-');
+        $binary = $this->server([], $requests, 'develate_codex_cli_php/0.173.0 (macOS) unknown (develate_codex_cli_php; 0.1.0)');
+        $session = (new AppServerTransport($binary))->realtime();
+        $session->start(new RealtimeStartRequest('t', voice: 'cedar'));
+        $session->stop('t');
+        $session->start(new RealtimeStartRequest('t'));
+        $session->close();
+
+        $messages = array_map('json_decode', file($requests, FILE_IGNORE_NEW_LINES));
+        self::assertSame([
+            'initialize', 'initialized', 'thread/resume', 'thread/realtime/start',
+            'thread/realtime/stop', 'thread/realtime/start',
+        ], array_column($messages, 'method'));
+        self::assertSame('cedar', $messages[3]->params->voice);
+        self::assertObjectNotHasProperty('voice', $messages[5]->params);
     }
 
     public function testClosedSessionsCannotSilentlyReconnect(): void
@@ -156,7 +204,7 @@ final class RealtimeTest extends TestCase
     }
 
     /** @param list<array<string, mixed>> $notifications */
-    private function server(array $notifications, string $requests): string
+    private function server(array $notifications, string $requests, ?string $userAgent = null): string
     {
         $directory = sys_get_temp_dir().DIRECTORY_SEPARATOR.'codex-realtime-'.bin2hex(random_bytes(5));
         mkdir($directory);
@@ -188,7 +236,8 @@ final class RealtimeTest extends TestCase
                 continue;
             }
             if (isset($request['id'])) {
-                echo json_encode(['id' => $request['id'], 'result' => []])."\n";
+                $result = $request['method'] === 'initialize' ? ['userAgent' => __USER_AGENT__] : [];
+                echo json_encode(['id' => $request['id'], 'result' => $result])."\n";
                 fflush(STDOUT);
             }
             if (($request['params']['text'] ?? '') === 'fragment') {
@@ -199,7 +248,11 @@ final class RealtimeTest extends TestCase
                 fflush(STDOUT);
             }
         }
-        PHP, ['__NOTIFICATIONS__' => var_export(json_encode($notifications, JSON_THROW_ON_ERROR), true), '__REQUESTS__' => var_export($requests, true)]);
+        PHP, [
+            '__NOTIFICATIONS__' => var_export(json_encode($notifications, JSON_THROW_ON_ERROR), true),
+            '__REQUESTS__' => var_export($requests, true),
+            '__USER_AGENT__' => var_export($userAgent, true),
+        ]);
         file_put_contents($path, $body);
         $binary = $directory.DIRECTORY_SEPARATOR.'codex';
         file_put_contents($binary, sprintf("#!/bin/sh\nexec %s %s \"\$@\"\n", escapeshellarg(PHP_BINARY), escapeshellarg($path)));

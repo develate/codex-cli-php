@@ -36,6 +36,7 @@ final class Thread
         private readonly ?float $timeout = null,
         private ?string $threadId = null,
         private RunMode $nextMode = RunMode::Start,
+        private readonly bool $overrideResumeSandbox = true,
     ) {
     }
 
@@ -81,6 +82,7 @@ final class Thread
                 images: $images,
                 schema: $schema,
                 timeout: $this->timeout,
+                overrideResumeSandbox: $this->overrideResumeSandbox,
             ));
 
             foreach ($stream as $event) {

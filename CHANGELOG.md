@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12
+
+- Pass the working directory, sandbox and extra writable directories to exec forks. Reapply the sandbox and extra directories on automatic resume. An explicit sandbox on `Codex::resume()` now takes effect for exec, while an omitted sandbox leaves permission selection to Codex.
+- Deprecate the experimental per-session `voice` argument. Supplying it raises `UnsupportedCodexVersion` on Codex 0.174.0 and newer or when the app-server version is unknown. Older servers still receive the override.
+
 ## 2026-10-03
 
 - Fix interactive forks to call app-server `thread/fork` and resume the returned child. Normalize app-server command statuses and patch kinds, preserve complete original notification payloads, and report interrupted completions through `TurnFailed` with their upstream status.

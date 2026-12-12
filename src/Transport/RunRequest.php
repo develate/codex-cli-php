@@ -24,6 +24,7 @@ final readonly class RunRequest
         public array $images = [],
         public ?array $schema = null,
         public ?float $timeout = null,
+        public bool $overrideResumeSandbox = false,
     ) {
     }
 }

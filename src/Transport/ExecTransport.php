@@ -53,25 +53,29 @@ final class ExecTransport implements Transport
     public function command(RunRequest $request, ?string $schemaFile = null): array
     {
         $command = [$this->binary, 'exec'];
-        if ($request->mode === RunMode::Resume) {
-            $command[] = 'resume';
-        } elseif ($request->mode === RunMode::Fork) {
-            $command[] = 'fork';
-        }
-
-        $command[] = '--json';
-
         if ($request->mode === RunMode::Start) {
+            $command[] = '--json';
             $command[] = '--color';
             $command[] = 'never';
+        }
+
+        // Launch options belong before fork/resume. A plain resume uses the saved workspace.
+        if ($request->mode !== RunMode::Resume) {
             $command[] = '--cd';
             $command[] = $request->cwd;
+        }
+        if ($request->mode !== RunMode::Resume || $request->overrideResumeSandbox) {
             $command[] = '--sandbox';
             $command[] = $request->sandbox->value;
             foreach ($request->writableDirectories as $directory) {
                 $command[] = '--add-dir';
                 $command[] = $directory;
             }
+        }
+
+        if ($request->mode !== RunMode::Start) {
+            $command[] = $request->mode === RunMode::Fork ? 'fork' : 'resume';
+            $command[] = '--json';
         }
 
         if ($request->model !== null) {

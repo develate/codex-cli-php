@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Develate\CodexCli\AppServer;
 
 use Develate\CodexCli\Exception\AppServerException;
+use Develate\CodexCli\Exception\UnsupportedCodexVersion;
 use Develate\CodexCli\Value\RealtimeAudioChunk;
 use Develate\CodexCli\Value\RealtimeStartRequest;
 use Develate\CodexCli\Value\RealtimeTextRole;
@@ -12,6 +13,7 @@ use Develate\CodexCli\Value\RealtimeTextRole;
 final class AppServerClient
 {
     private bool $initialized = false;
+    private ?string $serverVersion = null;
 
     public function __construct(private readonly JsonRpcConnection $connection, private readonly bool $experimentalApi = false)
     {
@@ -33,7 +35,12 @@ final class AppServerClient
         if ($this->experimentalApi) {
             $params['capabilities'] = ['experimentalApi' => true];
         }
-        $this->connection->request('initialize', $params);
+        $result = $this->connection->request('initialize', $params);
+        // The first product token carries the server build. The suffix can include our own version.
+        $userAgent = $result['userAgent'] ?? null;
+        if (is_string($userAgent) && preg_match('~^\S+/(\d+\.\d+\.\d+)(?:[-+\s]|$)~', $userAgent, $matches)) {
+            $this->serverVersion = $matches[1];
+        }
         $this->connection->notify('initialized');
         $this->initialized = true;
     }
@@ -204,9 +211,17 @@ final class AppServerClient
         }
     }
 
-    public function realtimeStart(RealtimeStartRequest $request): void
+    public function realtimeStart(RealtimeStartRequest $request, bool $resumeThread = false): void
     {
         $this->initialize();
+        if ($request->voice !== null && ($this->serverVersion === null || version_compare($this->serverVersion, '0.174.0', '>='))) {
+            throw new UnsupportedCodexVersion(
+                'Per-session voice selection requires a known Codex version before 0.174.0. Omit voice to use the server default.',
+            );
+        }
+        if ($resumeThread) {
+            $this->threadResume($request->threadId);
+        }
         $this->connection->request('thread/realtime/start', $request->toArray());
     }
 

@@ -16,6 +16,7 @@ final readonly class RealtimeStartRequest
         public ?string $version = null,
         public ?bool $includeStartupContext = null,
         public ?bool $clientManagedHandoffs = null,
+        /** @deprecated Codex 0.174.0 removed per-session voice selection. */
         public ?string $voice = null,
         public bool $omitPrompt = true,
     ) {
