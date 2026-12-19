@@ -17,6 +17,7 @@ final class TurnResultBuilder
 {
     private string $threadId;
     private Usage $usage;
+    private string $response = '';
 
     /** @var list<CodexEvent> */
     private array $events = [];
@@ -31,9 +32,19 @@ final class TurnResultBuilder
     {
         if ($event instanceof ThreadStarted) {
             $this->threadId = $event->threadId;
-        }
-        if ($event instanceof TurnCompleted) {
-            $this->usage = $event->usage;
+        } elseif ($event instanceof TurnStarted) {
+            $this->response = '';
+        } elseif ($event instanceof AgentMessage && ($this->response === '' || $event->phase === 'completed')) {
+            $this->response = $event->text;
+        } elseif ($event instanceof TurnCompleted) {
+            // An exec run can include automatic goal turns, each with its own usage.
+            $this->usage = new Usage(
+                inputTokens: $this->usage->inputTokens + $event->usage->inputTokens,
+                cachedInputTokens: $this->usage->cachedInputTokens + $event->usage->cachedInputTokens,
+                cacheWriteInputTokens: $this->usage->cacheWriteInputTokens + $event->usage->cacheWriteInputTokens,
+                outputTokens: $this->usage->outputTokens + $event->usage->outputTokens,
+                reasoningOutputTokens: $this->usage->reasoningOutputTokens + $event->usage->reasoningOutputTokens,
+            );
         }
 
         $this->events[] = $event;
@@ -41,16 +52,9 @@ final class TurnResultBuilder
 
     public function build(RunMetadata $metadata, int $exitCode): TurnResult
     {
-        $response = '';
-        foreach ($this->events as $event) {
-            if ($event instanceof AgentMessage && ($response === '' || $event->phase === 'completed')) {
-                $response = $event->text;
-            }
-        }
-
         return new TurnResult(
             threadId: $this->threadId,
-            response: $response,
+            response: $this->response,
             items: $this->latestItems(),
             usage: $this->usage,
             metadata: $metadata,

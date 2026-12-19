@@ -189,7 +189,15 @@ echo $result->metadata->requestedModel;
 echo $result->metadata->cwd;
 ```
 
-Turn usage and account quota are intentionally separate.
+With Codex 0.178.0 and later, an active goal can trigger several turns in one
+exec run. Read the stream to the end. Each `TurnCompleted` carries the usage
+reported for that completion. The result sums all five counters across those
+completions and takes its response from the last turn. If that turn has no
+agent message, the response is empty. Earlier messages remain in `items`.
+
+Each run starts a fresh sum. On resume, the CLI can include earlier usage in
+its first completion, so adding results across runs can double-count tokens.
+Failed or interrupted turns may omit usage. Account quota is separate.
 
 ## Account quota and credits
 

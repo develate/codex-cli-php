@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18
+
+- Sum all five token counters across completed turns in a single exec run. Automatic goal follow-ups now return only the last turn's response, leaving it empty when that turn has no agent message. Streamed usage stays per completion.
+
 ## 2026-12-12
 
 - Pass the working directory, sandbox and extra writable directories to exec forks. Reapply the sandbox and extra directories on automatic resume. An explicit sandbox on `Codex::resume()` now takes effect for exec, while an omitted sandbox leaves permission selection to Codex.
